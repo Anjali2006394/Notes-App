@@ -1,4 +1,5 @@
 import React, {useState} from 'react'
+import { X } from 'lucide-react';
 
 const App = () => {
 
@@ -16,6 +17,15 @@ const App = () => {
 
     setTitle('')
     setDetails('')
+  }
+
+  const deleteNote = (idx) =>{
+    const copyTask=[...task];
+
+    copyTask.splice(idx, 1)
+
+    setTask(copyTask)
+
   }
 
   return (
@@ -53,12 +63,15 @@ const App = () => {
 
       <div className='lg:w-1/2 lg:border-l-2 p-10'>
       <h1 className='text-4xl font-bold'>Recent Notes</h1>
-      <div className='flex flex-wrap items-start justify-start gap-5 mt-6 h-full overflow-auto'>
+      <div className='flex flex-wrap items-start justify-start gap-5 mt-6 h-[90%] overflow-auto'>
         {task.map(function(elem,idx){
 
-          return <div key={idx} className='h-52 w-40 rounded-xl text-black bg-cover px-4 py-6 bg-[url("https://static.vecteezy.com/system/resources/thumbnails/010/793/873/small/a-lined-note-paper-covered-with-transparent-tape-on-a-yellow-background-with-a-white-checkered-pattern-free-png.png")]'>
-            <h3 className='leading-tight text-xl font-bold'>{elem.title}</h3>
+          return <div key={idx} className='flex justify-between flex-col items-start relative h-52 w-40 rounded-xl text-black bg-cover pt-9 px-4 pb-4 bg-[url("https://static.vecteezy.com/system/resources/thumbnails/010/793/873/small/a-lined-note-paper-covered-with-transparent-tape-on-a-yellow-background-with-a-white-checkered-pattern-free-png.png")]'>
+              <h3 className='leading-tight text-xl font-bold'>{elem.title}</h3>
             <p className='mt-4 leading-tight font-medium text-gray-500'>{elem.details}</p>
+            <button onClick={() => {
+              deleteNote(idx)
+            }} className='w-full py-1 text-xs rounded font-bold bg-red-500 cursor-pointer active:scale-95 text-white'>Delete</button>
           </div>
         })}
       </div>
